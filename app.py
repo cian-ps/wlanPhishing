@@ -23,6 +23,9 @@ with sqlite3.connect('credentials.db') as connection:
     cursor.execute(create_table_query)
     connection.commit()
 
+def print_info(msg):
+    print(f"[INFO] \033[91m{msg}\033[0m")
+
 
 app = Flask(__name__)
 
@@ -36,8 +39,10 @@ def index():
                 cursor = connection.cursor()
                 cursor.execute(insert_query, (password1, password2))
                 connection.commit()
+            print_info("Received Password")
+            return render_template('index.html', ssid=SSID, valid_form=True)
         else:
-            return render_template('index.html', ssid=SSID, error='Passwords must match')
+            return render_template('index.html', ssid=SSID, valid_form=False, error='Passwords must match')
     return render_template('index.html', ssid=SSID)
 
 if __name__ == '__main__':

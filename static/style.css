@@ -96,7 +96,7 @@ header {
 .page-content {
     color: #000;
     background-color: #fff;
-    padding: 5% 5%;
+    padding: 20px 5%;
     margin: 10px;
     margin-left: 20px;
     width: 100%;
@@ -118,7 +118,7 @@ h2 {
 }
 
 .scrollable-box {
-    height: 100px;
+    height: 50px;
     width: 500px;
     overflow: auto;
     padding: 5px;
@@ -141,4 +141,43 @@ footer {
     font-size: 16px;
     font-weight: normal;
     margin-top: 20px;
+}
+
+#modal-dialog {
+    border: none;
+    border-radius: 10px;
+}
+
+.auth-dialog {
+    padding: 20px;
+    background-color: #fff;
+}
+
+.prog-bar {
+    padding: 20px;
+    background-color: #fff;
+}
+
+#warning-text {
+    padding: 10px;
+    background-color: #e22e2e70;
+    color: #000;
+    border: 1px solid #e22e2e;
+}
+
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #000;
+    border-radius: 5px;
+}
+
+input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.label {
+    font-size: 16px;
+    font-weight: semi-bold;
+    color: #000;
 }
