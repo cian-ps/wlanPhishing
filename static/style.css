@@ -1,0 +1,144 @@
+body {
+    background-color: #22a3b4;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    margin-left: 2%;
+}
+
+.top-menu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #22a3b4;
+    display: flex;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.top-menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 36px;
+    margin: 10px;
+    border-radius: 10px;
+    display: block;
+}
+
+.top-menu li a.active {
+    color: #22a3b4;
+    background-color: #ffffff;
+}
+
+.language-selector {
+    color: #22a3b4;
+    background-color: #ffffff;
+    border: 1px solid grey;
+    width: 180px;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.logout {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.container {
+    display: flex;
+    background-color: #22a3b4;
+    padding: 10px;
+    margin: 10px;
+}
+
+.vertical-menu {
+    list-style-type: none;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    width: 600px;
+    background-color: #f5f5f5;
+}
+
+.vertical-menu li a {
+    display: block;
+    color: #000;
+    padding: 12px 16px;
+    margin: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.vertical-menu li a.active {
+    background-color: #ecc900;
+}
+
+.sub-menu li a.active {
+    color: #22a3b4;
+    background-color: #f5f5f5;
+}
+
+.page-content {
+    color: #000;
+    background-color: #fff;
+    padding: 5% 5%;
+    margin: 10px;
+    margin-left: 20px;
+    width: 100%;
+}
+
+h2 {
+    font-weight: normal;
+}
+
+.subtitle {
+    font-weight: normal;
+    font-size: 14px;
+    color: rgb(94, 94, 94)
+}
+
+.description {
+    font-size: 16px;
+    color: #000;
+}
+
+.scrollable-box {
+    height: 100px;
+    width: 500px;
+    overflow: auto;
+    padding: 5px;
+    border: 1px solid #000;
+    background-color: #d3d3d3;
+}
+
+.button {
+    background-color: #22a3b4;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: normal;
+    margin-top: 20px;
+}
