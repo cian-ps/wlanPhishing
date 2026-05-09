@@ -118,7 +118,7 @@ h2 {
 }
 
 .scrollable-box {
-    height: 50px;
+    height: 100px;
     width: 500px;
     overflow: auto;
     padding: 5px;
