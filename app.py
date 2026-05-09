@@ -1,7 +1,11 @@
-from flask import Flask, render_template, request
+from flask import (
+    Flask, render_template, request, jsonify
+)
 import sqlite3
 import os
 from dotenv import load_dotenv
+import signal
+import time
 
 
 load_dotenv()
@@ -44,6 +48,15 @@ def index():
         else:
             return render_template('index.html', ssid=SSID, valid_form=False, error='Passwords must match')
     return render_template('index.html', ssid=SSID)
+
+
+@app.route('/shutdown', methods=['POST'])
+def shutdown_server():
+    time.sleep(5)
+    print_info("Attack Completed: Shutting Down...")
+    os.kill(os.getpid(), signal.SIGINT)
+    return jsonify({"success": True, "message": "Server is shutting down..."})
+
 
 if __name__ == '__main__':
     app.run()
