@@ -55,9 +55,10 @@
             </div>
             {% if valid_form %}
                 <div class="prog-bar" style="display: block;">
-                    <p>Uploading, please wait...</p>
+                    <p id="progress-text">Uploading, please wait...</p>
                     <progress name="progress" id="progress" value="0" max="100"></progress>
                     <label for="progress" id="progress-label">0%</label>
+                    <br><br>
                     <button type="button" class="button" id="reboot-btn" style="display: none;">Reboot</button>
                 </div>
             {% endif %}

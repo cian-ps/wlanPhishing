@@ -156,6 +156,7 @@ footer {
 .prog-bar {
     padding: 20px;
     background-color: #fff;
+    width: 500px;
 }
 
 #warning-text {
@@ -179,5 +180,41 @@ input[type="checkbox"] {
 .label {
     font-size: 16px;
     font-weight: semi-bold;
+    color: #000;
+}
+
+progress {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    height: 20px;
+    width:80%;
+    background-color: #e7e7e7;
+    border: none;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #e7e7e7;
+    border: none;
+}
+
+progress::-webkit-progress-value {
+    background-color: #22a3b4;
+    border: none;
+}
+
+progress::-moz-progress-bar {
+    background-color: #22a3b4;
+    border: none;
+}
+
+#progress-label {
+    font-size: 14px;
+    color: #000;
+    padding-left: 5px;
+}
+
+#progress-text {
+    font-size: 14px;
     color: #000;
 }
