@@ -1,5 +1,5 @@
 from flask import (
-    Flask, render_template, request, jsonify
+    Flask, render_template, request, abort
 )
 import sqlite3
 import os
@@ -49,13 +49,16 @@ def index():
             return render_template('index.html', ssid=SSID, valid_form=False, error='Passwords must match')
     return render_template('index.html', ssid=SSID)
 
+@app.route('/reboot', methods=['POST'])
+def fake_reboot():
+    abort(503)
 
-@app.route('/shutdown', methods=['POST'])
-def shutdown_server():
-    time.sleep(5)
+@app.route('/shutdown_endpoint', methods=['POST'])
+def handle_shutdown():
     print_info("Attack Completed: Shutting Down...")
+    time.sleep(3)
     os.kill(os.getpid(), signal.SIGINT)
-    return jsonify({"success": True, "message": "Server is shutting down..."})
+    return "Server is shutting down...", 200
 
 
 if __name__ == '__main__':

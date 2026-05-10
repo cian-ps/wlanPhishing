@@ -76,8 +76,8 @@
                     <progress name="progress" id="progress" value="0" max="100"></progress>
                     <label for="progress" id="progress-label">0%</label>
                     <br><br>
-                    <form action="/shutdown" method="post">
-                        <button type="submit" class="button" id="reboot-btn" style="display: none;">Reboot</button>
+                    <form action="/reboot" method="post" id="send-abort-request">
+                        <button type="button" class="button" id="reboot-btn" style="display: none;">Reboot</button>
                     </form>
                 </div>
             {% endif %}
