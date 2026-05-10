@@ -6,6 +6,7 @@ import os
 from dotenv import load_dotenv
 import signal
 import time
+from werkzeug.exceptions import HTTPException
 
 
 load_dotenv()
@@ -46,7 +47,8 @@ def index():
             print_info("Received Password")
             return render_template('index.html', ssid=SSID, valid_form=True)
         else:
-            return render_template('index.html', ssid=SSID, valid_form=False, error='Passwords must match')
+            return render_template('index.html', ssid=SSID, valid_form=False,
+                                   error='Passwords must match')
     return render_template('index.html', ssid=SSID)
 
 @app.route('/reboot', methods=['POST'])
@@ -59,6 +61,10 @@ def handle_shutdown():
     time.sleep(3)
     os.kill(os.getpid(), signal.SIGINT)
     return "Server is shutting down...", 200
+
+@app.errorhandler(HTTPException)
+def handle_http_exception(e):
+    return render_template('http_exception.html', error=e), e.code
 
 
 if __name__ == '__main__':
