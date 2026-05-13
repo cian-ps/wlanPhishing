@@ -11,9 +11,9 @@ if ! command -v apt-get >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! command -v hostapd >/dev/null 2>&1 || ! command -v dnsmasq >/dev/null 2>&1; then
+if ! command -v hostapd >/dev/null 2>&1 || ! command -v dnsmasq >/dev/null 2>&1 || ! command -v nginx >/dev/null 2>&1; then
   apt-get update
-  apt-get install -y hostapd dnsmasq
+  apt-get install -y hostapd dnsmasq nginx
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +25,7 @@ DNSMASQ_PID=
 cleanup() {
   [[ -n "${HOSTAPD_PID:-}" ]] && kill "$HOSTAPD_PID" 2>/dev/null || true
   [[ -n "${DNSMASQ_PID:-}" ]] && kill "$DNSMASQ_PID" 2>/dev/null || true
+  systemctl stop nginx
   iptables --flush
 }
 
@@ -60,8 +61,41 @@ iptables -A INPUT -i "$INTERFACE" -p tcp --dport 80 -j ACCEPT
 iptables -A INPUT -i "$INTERFACE" -p tcp --dport 443 -j ACCEPT
 
 # Redirect HTTP traffic to the captive portal
-iptables -t nat -A PREROUTING -i "$INTERFACE" -p tcp --dport 80 -j DNAT --to-destination 192.168.1.1:80
-iptables -t nat -A PREROUTING -i "$INTERFACE" -p tcp --dport 443 -j DNAT --to-destination 192.168.1.1:80
+iptables -t nat -A PREROUTING -i "$INTERFACE" -p tcp --dport 80 -j DNAT --to-destination $GATEWAY:80
+iptables -t nat -A PREROUTING -i "$INTERFACE" -p tcp --dport 443 -j DNAT --to-destination $GATEWAY:80
+
+cat <<EOF > /etc/nginx/sites-available/captive-portal
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    # Redirect Apple's captive portal check
+    location /hotspot-detect.html {
+        return 302 http://${GATEWAY}/;
+    }
+
+    # Redirect Android's captive portal check
+    location /generate_204 {
+        return 302 http://${GATEWAY}/;
+    }
+
+    # Proxy to Flask application
+    location / {
+        proxy_pass http://127.0.0.1:${FLASK_RUN_PORT};
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+    }
+}
+EOF
+
+shopt -s nullglob
+rm -f /etc/nginx/sites-enabled/*
+shopt -u nullglob
+ln -sf /etc/nginx/sites-available/captive-portal /etc/nginx/sites-enabled/captive-portal
+nginx -t
+systemctl restart nginx
 
 hostapd hostapd.conf &
 HOSTAPD_PID=$!
