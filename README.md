@@ -122,4 +122,4 @@ You can also run hostapd on a supported internal network interface card (NIC). A
 
 ---
 
-MIT License - see [LICENSE.md](LICENSE.md)
+MIT License - see [LICENSE](LICENSE)
