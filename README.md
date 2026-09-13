@@ -1,8 +1,8 @@
-# wlanPhishing - Phish WiFi Passwords
+# Phish WiFi Passwords - Learning Project
+
+>Evil Twin Attack
 
 ---
-
->Evil Twin Attack Template
 
 >Launches a rogue access point and a captive portal that displays a fake *TP-Link Firmware Upgrade* message and prompts the user to enter their WiFi password. The password it then sent to the attacker and stored in a SQLite database.
 
